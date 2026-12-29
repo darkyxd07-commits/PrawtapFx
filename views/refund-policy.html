@@ -1,0 +1,44 @@
+{{> head}}
+<body class="{{page.bodyClass}} page-legal" data-payment-mode="{{payment.mode}}">
+{{> sprite}}
+{{> header}}
+<main id="main" class="legal">
+  <section class="legal__hero">
+    <div class="container">
+      <p class="eyebrow">Policies</p>
+      <h1 class="h2">Cancellation &amp; Refund Policy</h1>
+      <p class="legal__updated">Last updated: {{legal.lastUpdated}}</p>
+    </div>
+  </section>
+  <div class="container legal__body">
+    {{> legal-nav}}
+    <article class="prose">
+      <p>We want you to be confident in your purchase of <b>{{course.name}}</b>. This policy explains when and how you can cancel your enrollment and get a refund.</p>
+
+      <h2>1. {{course.refundDays}}-day refund window</h2>
+      <p>You can request a full refund within <b>{{course.refundDays}} days</b> of your purchase date. Email <a href="{{contact.emailHref}}">{{contact.email}}</a> with your Order ID, the email address used at checkout, and a short reason for the request.</p>
+
+      <h2>2. When refunds are not available</h2>
+      <ul>
+        <li>Requests made more than {{course.refundDays}} days after the purchase date.</li>
+        <li>Accounts that have shared access, or recorded, downloaded or redistributed course content, in breach of our <a href="/terms">Terms &amp; Conditions</a>.</li>
+        <li>Requests based on trading losses or market results. The Course is education and does not guarantee any outcome.</li>
+      </ul>
+
+      <h2>3. Cancellation</h2>
+      <p>Because course access is delivered digitally right after payment, cancelling an enrollment means requesting a refund within the refund window above. After the window closes, enrollments cannot be cancelled.</p>
+
+      <h2>4. How refunds are processed</h2>
+      <p>We review requests within 2 working days. Approved refunds are issued to your original payment method through Razorpay within 5–7 working days. The time for the amount to show in your account depends on your bank or card issuer. Course access ends once a refund is issued.</p>
+
+      <h2>5. Failed or duplicate payments</h2>
+      <p>If money was debited but your enrollment was not confirmed, or you were charged twice, contact us with the payment details and we will resolve it. Payments that are not completed are automatically refunded by Razorpay to your original payment method, usually within 5–7 working days.</p>
+
+      <h2>6. Contact</h2>
+      <p>{{brand.legalName}}<br>{{contact.address}}<br>Email: <a href="{{contact.emailHref}}">{{contact.email}}</a> · Phone: <a href="{{contact.phoneHref}}">{{contact.phone}}</a><br>Hours: {{contact.hours}}</p>
+    </article>
+  </div>
+</main>
+{{> footer}}
+</body>
+</html>

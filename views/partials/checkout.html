@@ -1,0 +1,74 @@
+<div class="modal" id="checkout" role="dialog" aria-modal="true" aria-labelledby="checkout-title" data-checkout hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel checkout">
+    <button class="modal__close" type="button" aria-label="Close checkout" data-close>{{{icon.close}}}</button>
+
+    <aside class="checkout__summary">
+      <div class="checkout__brand">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#pfx-mark"/></svg>
+        <svg class="checkout__word" viewBox="0 0 386 40" aria-hidden="true"><use href="#pfx-word"/></svg>
+      </div>
+      <p class="eyebrow">You're enrolling in</p>
+      <h2 id="checkout-title" class="checkout__title">{{course.name}}</h2>
+      <ul class="checkout__perks">
+        <li>{{{icon.check}}}<span>{{course.modulesCount}} modules · {{course.lessonsCount}} HD lessons</span></li>
+        <li>{{{icon.check}}}<span>Lifetime access + free updates</span></li>
+        <li>{{{icon.check}}}<span>Templates, community &amp; certificate</span></li>
+      </ul>
+      <div class="checkout__total {{course.discountState}}">
+        <div class="row" data-if-discount><span>Course fee</span><s>{{course.mrpLabel}}</s></div>
+        <div class="row row--save" data-if-discount><span>Launch discount ({{course.discountPct}}%)</span><span>−{{course.discountLabel}}</span></div>
+        <div class="row row--total"><span>Total payable</span><b>{{course.priceLabel}}</b></div>
+        <small>One-time payment · Inclusive of all taxes</small>
+      </div>
+      <p class="checkout__guarantee">{{{icon.shield}}}<span>{{course.refundDays}}-day refund policy · <a href="/refund-policy" target="_blank">details</a></span></p>
+    </aside>
+
+    <div class="checkout__main">
+      <form class="checkout__form" novalidate data-checkout-form>
+        <p class="mode-note mode-note--demo" data-mode-note="demo" hidden>{{{icon.sparkle}}}<span><b>Demo mode.</b> Razorpay keys are not set yet, so this checkout only simulates a payment. No money is charged.</span></p>
+        <p class="mode-note" data-mode-note="test" hidden>{{{icon.sparkle}}}<span><b>Razorpay test mode.</b> Use Razorpay test cards or UPI; no real money is charged.</span></p>
+        <h3 class="checkout__h">Your details</h3>
+        <p class="checkout__sub">We'll share your course access on these details.</p>
+        <div class="field">
+          <label for="co-name">Full name</label>
+          <input id="co-name" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="e.g. Rahul Sharma">
+          <em class="field__err" data-err="name"></em>
+        </div>
+        <div class="field">
+          <label for="co-email">Email address</label>
+          <input id="co-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com">
+          <em class="field__err" data-err="email"></em>
+        </div>
+        <div class="field">
+          <label for="co-phone">WhatsApp number</label>
+          <div class="field__phone"><span aria-hidden="true">+91</span><input id="co-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="16" required placeholder="98765 43210"></div>
+          <em class="field__err" data-err="phone"></em>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="acceptTerms" required>
+          <span class="check__box" aria-hidden="true">{{{icon.check}}}</span>
+          <span>I agree to the <a href="/terms" target="_blank">Terms</a>, <a href="/refund-policy" target="_blank">Refund Policy</a> and <a href="/disclaimer" target="_blank">Risk Disclaimer</a>.</span>
+        </label>
+        <em class="field__err" data-err="acceptTerms"></em>
+        <p class="form-error" role="alert" data-form-error hidden></p>
+        <button class="btn btn--gold btn--lg btn--block" type="submit" data-pay-btn>
+          {{{icon.lock}}}<span data-pay-label>Pay {{course.priceLabel}} securely</span>
+        </button>
+        <ul class="pay-methods" aria-label="Accepted payment methods">
+          <li>{{{icon.upi}}}UPI</li><li>{{{icon.card}}}Cards</li><li>{{{icon.netbank}}}NetBanking</li><li>{{{icon.wallet}}}Wallets</li>
+        </ul>
+        <p class="checkout__secure">{{{icon.shield}}}Encrypted checkout powered by Razorpay. We never see your card or UPI PIN.</p>
+      </form>
+
+      <div class="demo-pay" data-demo-pay hidden>
+        <div class="demo-pay__head"><span class="demo-pay__logo">Razorpay</span><span class="tag">Demo</span></div>
+        <p class="demo-pay__amount">{{course.priceLabel}}</p>
+        <p class="demo-pay__text">This is a simulated payment so you can preview the full purchase flow. Add your Razorpay keys in <code>.env</code> to accept real UPI, card and net-banking payments.</p>
+        <button class="btn btn--gold btn--lg btn--block" type="button" data-demo-success>Simulate successful payment</button>
+        <button class="btn btn--ghost btn--block" type="button" data-demo-cancel>Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/js/checkout.js?v={{v}}" defer></script>

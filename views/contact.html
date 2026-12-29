@@ -1,0 +1,58 @@
+{{> head}}
+<body class="{{page.bodyClass}} page-legal" data-payment-mode="{{payment.mode}}">
+{{> sprite}}
+{{> header}}
+<main id="main" class="legal contact">
+  <section class="legal__hero">
+    <div class="container">
+      <p class="eyebrow">Contact us</p>
+      <h1 class="h2">We're here to <span class="gold-text">help</span></h1>
+      <p class="lead">Questions about the course, payments or access? Reach us on any channel below. We usually reply within a few hours during {{contact.hours}}.</p>
+    </div>
+  </section>
+
+  <div class="container contact__grid">
+    <div class="contact__cards">
+      <a class="contact-card spot" href="{{contact.whatsappUrl}}" target="_blank" rel="noopener">
+        <span class="card__icon card__icon--em">{{{icon.whatsapp}}}</span>
+        <span><b>WhatsApp</b><small>Fastest response</small><em>Chat now →</em></span>
+      </a>
+      <a class="contact-card spot" href="{{contact.emailHref}}">
+        <span class="card__icon">{{{icon.mail}}}</span>
+        <span><b>Email</b><small>{{contact.email}}</small><em>Send an email →</em></span>
+      </a>
+      <a class="contact-card spot" href="{{contact.phoneHref}}">
+        <span class="card__icon">{{{icon.phone}}}</span>
+        <span><b>Phone</b><small>{{contact.phone}}</small><em>Call us →</em></span>
+      </a>
+      <div class="contact-card">
+        <span class="card__icon">{{{icon.pin}}}</span>
+        <span><b>Registered address</b><small>{{brand.legalName}}<br>{{contact.address}}</small><em>{{contact.hours}}</em></span>
+      </div>
+    </div>
+
+    <form class="contact-form" data-contact-form novalidate>
+      <h2 class="checkout__h">Send us a message</h2>
+      <p class="checkout__sub">Your message opens in WhatsApp or your email app, ready to send.</p>
+      <div class="field"><label for="ct-name">Your name</label><input id="ct-name" name="name" autocomplete="name" maxlength="80" required></div>
+      <div class="field"><label for="ct-topic">Topic</label>
+        <select id="ct-topic" name="topic">
+          <option>Enrollment question</option>
+          <option>Payment issue</option>
+          <option>Course access</option>
+          <option>Refund request</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="field"><label for="ct-msg">Message</label><textarea id="ct-msg" name="message" rows="5" maxlength="1500" required placeholder="How can we help?"></textarea></div>
+      <p class="form-error" role="alert" data-form-error hidden></p>
+      <div class="contact-form__actions">
+        <button class="btn btn--gold btn--lg" type="submit" data-send="whatsapp" data-wa="{{contact.whatsapp}}">{{{icon.whatsapp}}}Send on WhatsApp</button>
+        <button class="btn btn--glass btn--lg" type="submit" data-send="email" data-email="{{contact.email}}">{{{icon.mail}}}Send by email</button>
+      </div>
+    </form>
+  </div>
+</main>
+{{> footer}}
+</body>
+</html>

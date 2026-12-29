@@ -1,0 +1,60 @@
+{{> head}}
+<body class="{{page.bodyClass}}" data-payment-mode="{{payment.mode}}">
+{{> sprite}}
+{{> header}}
+<main id="main" class="ty">
+  <canvas class="confetti" data-confetti aria-hidden="true"></canvas>
+  <div class="container ty__wrap">
+    <div class="ty__card" data-ty data-wa="{{contact.whatsapp}}" data-brand="{{brand.name}}">
+
+      <div class="ty__state" data-state="loading">
+        <span class="spinner" aria-hidden="true"></span>
+        <h1 class="h3">Confirming your payment…</h1>
+        <p class="muted">This usually takes a few seconds. Please don't close this page.</p>
+      </div>
+
+      <div class="ty__state" data-state="paid" hidden>
+        <div class="ty__check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+        <p class="eyebrow">Payment successful</p>
+        <h1 class="h2">Welcome aboard, <span class="gold-text" data-first-name>trader</span>!</h1>
+        <p class="lead">You're now enrolled in <b>{{course.name}}</b>. Your journey to disciplined trading starts today.</p>
+        <p class="mode-note mode-note--demo" data-demo hidden>{{{icon.sparkle}}}<span><b>Demo payment.</b> No money was charged. Add your Razorpay keys in <code>.env</code> to accept real payments.</span></p>
+        <dl class="ty__details">
+          <div><dt>Order ID</dt><dd data-order-id>—</dd></div>
+          <div><dt>Payment ID</dt><dd data-payment-id>—</dd></div>
+          <div><dt>Amount paid</dt><dd data-amount>—</dd></div>
+        </dl>
+        <div class="ty__actions">
+          <a class="btn btn--gold btn--lg" data-access-link target="_blank" rel="noopener" hidden>Start learning {{{icon.arrowRight}}}</a>
+          <a class="btn btn--glass btn--lg" data-community-link target="_blank" rel="noopener" hidden>{{{icon.users}}}Join the community</a>
+          <a class="btn btn--glass btn--lg" data-wa-link target="_blank" rel="noopener">{{{icon.whatsapp}}}WhatsApp us your Order ID</a>
+        </div>
+        <ol class="ty__next">
+          <li><b>Save your Order ID.</b> Take a screenshot of this page for your records.</li>
+          <li><b>Check your inbox and WhatsApp.</b> We share your access details within 24 hours (check spam too).</li>
+          <li><b>Start with Module 1.</b> Then practise every concept on a demo account before trading live.</li>
+        </ol>
+      </div>
+
+      <div class="ty__state" data-state="pending" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <h1 class="h3">We're still confirming your payment</h1>
+        <p class="muted">Your bank is taking a little longer than usual. This page refreshes automatically. If money was debited, your enrollment is safe. Contact us with your Order ID <b data-order-id-pending></b> if this doesn't update in a few minutes.</p>
+        <a class="btn btn--glass" href="{{contact.whatsappUrl}}" target="_blank" rel="noopener">{{{icon.whatsapp}}}Contact support</a>
+      </div>
+
+      <div class="ty__state" data-state="error" hidden>
+        <h1 class="h3">We couldn't find this order</h1>
+        <p class="muted">If you completed a payment, don't worry. Contact us with your payment details and we'll sort it out right away.</p>
+        <div class="ty__actions">
+          <a class="btn btn--gold" href="{{contact.whatsappUrl}}" target="_blank" rel="noopener">{{{icon.whatsapp}}}WhatsApp support</a>
+          <a class="btn btn--glass" href="/">Back to home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{{> footer}}
+<script src="/js/thank-you.js?v={{v}}" defer></script>
+</body>
+</html>

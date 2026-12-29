@@ -1,0 +1,432 @@
+{{> head}}
+<body class="{{page.bodyClass}}" data-payment-mode="{{payment.mode}}">
+{{> sprite}}
+
+<div class="preloader" data-preloader aria-hidden="true">
+  <svg class="preloader__mark" viewBox="0 0 120 120">
+    <path class="pl-hex" d="M60 5 L107.6 32.5 V87.5 L60 115 L12.4 87.5 V32.5 Z" fill="url(#pfx-inner)" stroke="url(#pfx-gold)" stroke-width="3.5" stroke-linejoin="round"/>
+    <g class="pl-candle">
+      <rect x="36.5" y="35" width="14.5" height="51" rx="2.5" fill="url(#pfx-gold-v)"/>
+      <rect x="42.45" y="23" width="2.6" height="14" rx="1.3" fill="url(#pfx-gold-v)"/>
+      <rect x="42.45" y="84" width="2.6" height="14" rx="1.3" fill="url(#pfx-gold-v)"/>
+    </g>
+    <path class="pl-bowl" d="M51 40 H63 a13.5 13.5 0 0 1 0 27 H51" fill="none" stroke="url(#pfx-gold)" stroke-width="10"/>
+    <path class="pl-arrow" d="M58 93 L69 82 L77 88 L101 62" fill="none" stroke="url(#pfx-em)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path class="pl-head" d="M113 48 L108.6 69.4 L91.6 52.4 Z" fill="url(#pfx-em)"/>
+  </svg>
+  <svg class="preloader__word" viewBox="0 0 386 40"><use href="#pfx-word"/></svg>
+  <div class="preloader__bar"><span></span></div>
+</div>
+
+{{> header}}
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="aurora"><span></span><span></span><span></span></div>
+      <canvas class="hero__net" data-net></canvas>
+      <div class="hero__grid"></div>
+      <div class="glyphs">
+        <span style="--x:2.5%;--y:13%;--d:0s;--s:1.1">$</span>
+        <span style="--x:3%;--y:90%;--d:-3s;--s:.9">€</span>
+        <span style="--x:45%;--y:11%;--d:-6s;--s:.8">£</span>
+        <span style="--x:54%;--y:90%;--d:-2s;--s:1">¥</span>
+        <span style="--x:94%;--y:15%;--d:-4s;--s:1.15">₹</span>
+        <span style="--x:90%;--y:86%;--d:-8s;--s:.85">$</span>
+      </div>
+      <div class="noise"></div>
+    </div>
+
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="pill" data-hero-in><span class="pill__dot"></span>Enrollments open · Lifetime access</p>
+        <h1 class="hero__title" data-hero-in>
+          <span class="line"><span class="w">Master</span> <span class="w">Forex</span></span>
+          <span class="line"><span class="w gold-text">with</span> <span class="w gold-text">Prawtap</span></span>
+        </h1>
+        <p class="hero__lead" data-hero-in>The complete, step-by-step forex program. Go from your first pip to a disciplined, rules-based trading process with price action, Smart Money Concepts, risk management and trading psychology, taught the way professionals actually trade.</p>
+        <div class="hero__actions" data-hero-in>
+          <a class="btn btn--gold btn--lg" href="#pricing" data-enroll data-magnetic><span>Enroll Now</span><span class="btn__price">{{course.priceLabel}}</span>{{{icon.arrowRight}}}</a>
+          {{{html.previewButton}}}
+        </div>
+        <div data-hero-in>{{{html.proof}}}</div>
+        <ul class="hero__meta" data-hero-in>
+          <li>{{{icon.layers}}}<span><b>{{course.modulesCount}}</b> modules</span></li>
+          <li>{{{icon.playCircle}}}<span><b>{{course.lessonsCount}}</b> HD lessons</span></li>
+          <li>{{{icon.clock}}}<span><b>{{course.hoursLabel}}</b> hours</span></li>
+          <li>{{{icon.globe}}}<span>{{course.language}}</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__visual" data-scene>
+        <div class="orbit orbit--a"><i></i></div>
+        <div class="orbit orbit--b"><i></i></div>
+        <div class="terminal" data-terminal>
+          <div class="terminal__bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="terminal__pair"><b>EUR/USD</b> · M15</span>
+            <span class="terminal__price"><b data-price>1.16420</b><em data-change>+0.00%</em></span>
+          </div>
+          <div class="terminal__chart"><canvas data-chart aria-label="Animated chart illustrating a Smart Money Concepts trade setup" role="img"></canvas><span class="scanline" aria-hidden="true"></span></div>
+          <div class="terminal__ai">
+            <span class="ai-badge">{{{icon.sparkle}}}Live read</span>
+            <span class="ai-text" data-ai-text>Scanning market structure…</span>
+          </div>
+        </div>
+        <div class="chip chip--a" data-phase="sweep"><span class="chip__icon chip__icon--em">{{{icon.check}}}</span><span><b>Liquidity sweep</b><small>Sell-side taken</small></span></div>
+        <div class="chip chip--b" data-phase="entry"><span class="ring" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="15" class="ring__val"/></svg></span><span><b data-rr>1 : 3</b><small>Risk : reward</small></span></div>
+        <div class="chip chip--c" data-phase="retest"><span class="chip__icon">{{{icon.candles}}}</span><span><b>Order block retest</b><small>Entry zone</small></span></div>
+        <div class="chip chip--d" data-phase="target"><span class="chip__icon chip__icon--em">{{{icon.shield}}}</span><span><b>Risk 1% per trade</b><small>Capital protected</small></span></div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#program" aria-label="Scroll to explore"><span></span></a>
+  </section>
+
+  {{{html.ticker}}}
+
+  <!-- ============ PROGRAM / FEATURES ============ -->
+  <section class="section" id="program">
+    <div class="container">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">Why Prawtap FX</p>
+        <h2 class="h2">Everything you need to trade with <span class="gold-text">clarity and confidence</span></h2>
+        <p class="lead">No random indicators and no hype. One structured program that shows you how the market really moves, and how to trade it with a written plan.</p>
+      </header>
+
+      <div class="bento">
+        <article class="card card--hero spot" data-reveal>
+          <div class="card__top"><span class="card__icon">{{{icon.bank}}}</span><span class="tag">Core module</span></div>
+          <h3>Smart Money Concepts</h3>
+          <p>See the market through the eyes of institutions: liquidity sweeps, order blocks, fair value gaps and premium/discount zones, explained on real charts.</p>
+          <div class="card__art">{{{html.smcChart}}}</div>
+        </article>
+        <article class="card spot" data-reveal>
+          <span class="card__icon">{{{icon.candles}}}</span>
+          <h3>Institutional price action</h3>
+          <p>Read clean charts with market structure, key levels and candle behaviour. No indicator clutter.</p>
+        </article>
+        <article class="card spot" data-reveal>
+          <span class="card__icon">{{{icon.shield}}}</span>
+          <h3>Risk-first approach</h3>
+          <p>Position sizing, the 1% rule and R:R planning, so one bad trade never wipes out your account.</p>
+        </article>
+        <article class="card spot" data-reveal>
+          <span class="card__icon">{{{icon.target}}}</span>
+          <h3>Trader psychology</h3>
+          <p>Build the patience, discipline and routines that separate consistent traders from gamblers.</p>
+        </article>
+        <article class="card card--wide spot" data-reveal>
+          <div class="card__split">
+            <div>
+              <span class="card__icon">{{{icon.video}}}</span>
+              <h3>Live market breakdowns</h3>
+              <p>Watch the full process applied to real charts: analysis, entries, exits and honest reviews of wins and losses.</p>
+            </div>
+            <div class="live-viz" aria-hidden="true">
+              <span class="live-viz__badge"><i></i>LIVE</span>
+              <div class="bars">{{{html.liveBars}}}</div>
+            </div>
+          </div>
+        </article>
+        <article class="card spot" data-reveal>
+          <span class="card__icon">{{{icon.infinity}}}</span>
+          <h3>Lifetime access</h3>
+          <p>Learn at your own pace and get every future update free.</p>
+        </article>
+        <article class="card spot" data-reveal>
+          <span class="card__icon">{{{icon.users}}}</span>
+          <h3>Private community</h3>
+          <p>Learn alongside serious traders and get your questions answered.</p>
+        </article>
+        <article class="card spot" data-reveal>
+          <span class="card__icon">{{{icon.award}}}</span>
+          <h3>Certificate</h3>
+          <p>Earn a certificate of completion when you finish the program.</p>
+        </article>
+      </div>
+
+      <div class="stats" data-reveal>
+        <div class="stat"><b data-count="{{course.modulesCount}}">{{course.modulesCount}}</b><span>In-depth modules</span></div>
+        <div class="stat"><b data-count="{{course.lessonsCount}}">{{course.lessonsCount}}</b><span>HD video lessons</span></div>
+        <div class="stat"><b data-count="{{course.hoursLabel}}" data-suffix="+">{{course.hoursLabel}}</b><span>Hours of content</span></div>
+        <div class="stat"><b>∞</b><span>Lifetime access</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARKETS / SESSIONS ============ -->
+  <section class="section markets" id="markets">
+    <div class="container markets__grid">
+      <div class="markets__globe" data-reveal>
+        <canvas data-globe aria-hidden="true"></canvas>
+        <div class="globe__legend" aria-hidden="true"><span><i class="dot dot--open"></i>Session open</span><span><i class="dot"></i>Closed</span></div>
+      </div>
+      <div class="markets__info" data-reveal>
+        <p class="eyebrow">The world's largest market</p>
+        <h2 class="h2"><span class="gold-text">$9.6 trillion</span> traded every single day</h2>
+        <p class="lead">Forex runs 24 hours a day, five days a week, across four major sessions. You'll learn which session fits your schedule and when the biggest moves usually happen.</p>
+        <div class="sessions" data-sessions>
+          <div class="sessions__now"><span>Your time</span><b data-now>--:--</b><em data-tz></em><span class="sessions__state" data-market-state></span></div>
+          <ul class="sessions__list">
+            <li class="session" data-session="sydney"><i class="dot"></i><span class="session__name">Sydney</span><span class="session__time" data-time>—</span><span class="session__status" data-status>—</span></li>
+            <li class="session" data-session="tokyo"><i class="dot"></i><span class="session__name">Tokyo</span><span class="session__time" data-time>—</span><span class="session__status" data-status>—</span></li>
+            <li class="session" data-session="london"><i class="dot"></i><span class="session__name">London</span><span class="session__time" data-time>—</span><span class="session__status" data-status>—</span></li>
+            <li class="session" data-session="newyork"><i class="dot"></i><span class="session__name">New York</span><span class="session__time" data-time>—</span><span class="session__status" data-status>—</span></li>
+          </ul>
+          <div class="timeline" data-timeline aria-hidden="true">
+            <div class="timeline__names"><span>Sydney</span><span>Tokyo</span><span>London</span><span>New York</span></div>
+            <div class="timeline__area">
+              <div class="timeline__rows"></div>
+              <div class="timeline__now" data-now-line></div>
+              <div class="timeline__labels"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+            </div>
+          </div>
+          <p class="sessions__tip">{{{icon.sparkle}}}<span>The <b>London–New York overlap</b> (highlighted) is usually the most active window of the day.</span></p>
+        </div>
+        <p class="footnote">Source: <a href="https://www.bis.org/media-releases/20250930-global-fx-trading-hits-96-trillion-day-april-2025-and-otc-interest-rate-derivatives-surge-79" target="_blank" rel="noopener">BIS Triennial Central Bank Survey</a>, April 2025. Session times shown in your local time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CURRICULUM ============ -->
+  <section class="section" id="curriculum">
+    <div class="container">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">The curriculum</p>
+        <h2 class="h2">{{course.modulesCount}} modules. One clear path from <span class="gold-text">beginner to pro</span>.</h2>
+        <p class="lead">Every module builds on the last, with real chart examples, practical exercises and downloadable resources.</p>
+        <div class="summary-pills">
+          <span>{{{icon.layers}}}{{course.modulesCount}} modules</span>
+          <span>{{{icon.playCircle}}}{{course.lessonsCount}} lessons</span>
+          <span>{{{icon.clock}}}{{course.durationLabel}} of video</span>
+          <span>{{{icon.trendUp}}}{{course.level}}</span>
+        </div>
+      </header>
+      <div class="curriculum">
+        <div class="modules" data-accordion data-reveal>{{{html.curriculum}}}</div>
+        <aside class="curriculum__aside">
+          <div class="aside-card">
+            <p class="eyebrow">By the end, you will</p>
+            <ul class="ticks">
+              <li>{{{icon.check}}}<span>Read market structure on any pair and timeframe</span></li>
+              <li>{{{icon.check}}}<span>Spot liquidity, order blocks and fair value gaps</span></li>
+              <li>{{{icon.check}}}<span>Execute 3 rule-based entry models</span></li>
+              <li>{{{icon.check}}}<span>Size every position so no single trade can hurt you</span></li>
+              <li>{{{icon.check}}}<span>Follow a written, backtested trading plan</span></li>
+            </ul>
+            <div class="aside-card__bonus">
+              <h4>{{{icon.gift}}}Bonuses included</h4>
+              <ul class="bonus-list">{{{html.bonuses}}}</ul>
+            </div>
+            <a class="btn btn--gold btn--block" href="#pricing" data-enroll>Enroll for {{course.priceLabel}} {{{icon.arrowRight}}}</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEY ============ -->
+  <section class="section journey" id="journey">
+    <div class="container">
+      <header class="section__head section__head--center" data-reveal>
+        <p class="eyebrow">Your roadmap</p>
+        <h2 class="h2">From zero to a <span class="gold-text">disciplined trader</span> in four stages</h2>
+      </header>
+      <div class="steps-wrap" data-steps>
+        <div class="steps__line" aria-hidden="true"><span data-steps-progress></span></div>
+        <ol class="steps">
+          <li class="step" data-reveal><span class="step__num">01</span><h3>Learn the language</h3><p>Pips, lots, sessions, candlesticks and charts: the foundations every trader needs.</p><span class="step__tag">Foundations</span></li>
+          <li class="step" data-reveal><span class="step__num">02</span><h3>Read price like a pro</h3><p>Market structure, key levels, Smart Money Concepts and multi-timeframe analysis.</p><span class="step__tag">Analysis</span></li>
+          <li class="step" data-reveal><span class="step__num">03</span><h3>Execute with rules</h3><p>Three tested entry models, precise stops and targets, and position sizing.</p><span class="step__tag">Execution</span></li>
+          <li class="step" data-reveal><span class="step__num">04</span><h3>Trade like a business</h3><p>Psychology, a written plan, backtesting, journaling and live case studies.</p><span class="step__tag">Mastery</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSIDE THE PROGRAM ============ -->
+  <section class="section inside" id="inside">
+    <div class="container">
+      <header class="section__head section__head--center" data-reveal>
+        <p class="eyebrow">Inside the program</p>
+        <h2 class="h2">A premium learning experience <span class="gold-text">on any device</span></h2>
+        <p class="lead">HD video lessons, annotated charts, downloadable templates and a private community, all in one place.</p>
+      </header>
+      <div class="mock-wrap" data-mock>
+        <div class="mock">
+          <div class="mock__bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mock__url">{{{icon.lock}}}{{siteHost}}/learn</span></div>
+          <div class="mock__body">
+            <div class="mock__player">
+              {{{html.lessonChart}}}
+              <span class="mock__play" aria-hidden="true">{{{icon.play}}}</span>
+              <div class="mock__caption"><span class="tag">Module 05 · Lesson 3</span><b>Order blocks and breaker blocks</b></div>
+              <div class="mock__progress"><span></span></div>
+            </div>
+            <aside class="mock__side">
+              <p class="mock__course">{{course.name}}</p>
+              <div class="mock__pbar"><span></span></div>
+              <small class="mock__pct">42% complete</small>
+              <ul class="mock__lessons">
+                <li class="is-done">{{{icon.check}}}<span>How institutions build positions</span></li>
+                <li class="is-done">{{{icon.check}}}<span>Liquidity &amp; stop hunts</span></li>
+                <li class="is-now">{{{icon.play}}}<span>Order blocks &amp; breakers</span></li>
+                <li>{{{icon.lock}}}<span>Fair value gaps</span></li>
+                <li>{{{icon.lock}}}<span>Premium vs. discount</span></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <ul class="inside__chips" data-reveal>
+        <li>{{{icon.devices}}}Mobile, tablet &amp; laptop</li>
+        <li>{{{icon.video}}}HD video lessons</li>
+        <li>{{{icon.book}}}Downloadable resources</li>
+        <li>{{{icon.users}}}Private community</li>
+        <li>{{{icon.award}}}Certificate</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ WHO IT'S FOR ============ -->
+  <section class="section fit">
+    <div class="container fit__grid">
+      <div class="fit__card fit__card--yes" data-reveal>
+        <h3><span class="fit__icon">{{{icon.check}}}</span>This program is for you if…</h3>
+        <ul>
+          <li>You're a beginner who wants a structured path instead of random YouTube videos.</li>
+          <li>You trade already, but keep losing and want to fix your process and risk management.</li>
+          <li>You're a student or working professional who wants to learn part-time, at your own pace.</li>
+          <li>You're ready to treat trading as a serious skill and practise before risking money.</li>
+        </ul>
+      </div>
+      <div class="fit__card fit__card--no" data-reveal>
+        <h3><span class="fit__icon">{{{icon.x}}}</span>It's not for you if…</h3>
+        <ul>
+          <li>You're looking for "guaranteed profit" signals or a get-rich-quick shortcut.</li>
+          <li>You want someone else to trade or manage money for you.</li>
+          <li>You're not willing to practise on a demo account first.</li>
+          <li>You plan to trade with money you can't afford to lose.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENTOR ============ -->
+  <section class="section mentor" id="mentor">
+    <div class="container mentor__grid">
+      <div class="mentor__visual" data-reveal>
+        <div class="mentor__frame">
+          <img src="{{mentor.photo}}" alt="{{mentor.name}}, founder of {{brand.name}}" width="900" height="1100" loading="lazy" decoding="async">
+        </div>
+        <div class="mentor__badge mentor__badge--a">{{{icon.trendUp}}}<span><b>Price action &amp; SMC</b><small>Specialist</small></span></div>
+        <div class="mentor__badge mentor__badge--b"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#pfx-mark"/></svg><span><b>Founder</b><small>{{brand.name}}</small></span></div>
+      </div>
+      <div class="mentor__copy" data-reveal>
+        <p class="eyebrow">Meet your mentor</p>
+        <h2 class="h2">Hi, I'm <span class="gold-text">{{mentor.name}}</span></h2>
+        <p class="mentor__title">{{mentor.title}}</p>
+        <div class="mentor__bio">{{{html.mentorBio}}}</div>
+        <div class="mentor__stats">{{{html.mentorStats}}}</div>
+        <div class="socials">{{{html.social}}}</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bigmarquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Price Action</span><i>✦</i><span class="o">Smart Money</span><i>✦</i><span>Liquidity</span><i>✦</i><span class="o">Order Blocks</span><i>✦</i><span>Risk Management</span><i>✦</i><span class="o">Psychology</span><i>✦</i>
+      <span>Price Action</span><i>✦</i><span class="o">Smart Money</span><i>✦</i><span>Liquidity</span><i>✦</i><span class="o">Order Blocks</span><i>✦</i><span>Risk Management</span><i>✦</i><span class="o">Psychology</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="section reviews" id="reviews">
+    <div class="container">
+      <header class="section__head section__head--center" data-reveal>
+        <p class="eyebrow">Student stories</p>
+        <h2 class="h2">Traders who stopped guessing and <span class="gold-text">started following a plan</span></h2>
+      </header>
+    </div>
+    <div class="reviews__rows">{{{html.testimonials}}}</div>
+    <p class="container footnote footnote--center">Individual experiences of students. Results vary, and trading involves risk.</p>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section pricing" id="pricing">
+    <div class="container">
+      <header class="section__head section__head--center" data-reveal>
+        <p class="eyebrow">Enroll today</p>
+        <h2 class="h2">One program. <span class="gold-text">Lifetime access.</span></h2>
+        <p class="lead">One payment. No subscriptions and no hidden fees.</p>
+      </header>
+      <div class="price-card" data-reveal>
+        <div class="price-card__inner">
+          <div class="price-card__head">
+            <span class="badge">{{{icon.sparkle}}}Complete program</span>
+            <h3>{{course.name}}</h3>
+            <div class="price"><span class="price__now">{{course.priceLabel}}</span>{{{html.mrp}}}</div>
+            <p class="price__note">One-time payment · Inclusive of all taxes</p>
+          </div>
+          <ul class="price-card__list">{{{html.inclusions}}}</ul>
+          <a class="btn btn--gold btn--lg btn--block" href="#pricing" data-enroll data-magnetic>Enroll Now {{{icon.arrowRight}}}</a>
+          <ul class="pay-methods" aria-label="Accepted payment methods">
+            <li>{{{icon.upi}}}UPI</li><li>{{{icon.card}}}Cards</li><li>{{{icon.netbank}}}NetBanking</li><li>{{{icon.wallet}}}Wallets</li>
+          </ul>
+          <div class="price-card__foot">
+            <span>{{{icon.lock}}}Secure checkout by Razorpay</span>
+            <span>{{{icon.refund}}}{{course.refundDays}}-day refund policy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq-section" id="faq">
+    <div class="container faq__grid">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">FAQ</p>
+        <h2 class="h2">Questions, <span class="gold-text">answered</span></h2>
+        <p class="lead">Still unsure about something? <a href="{{contact.whatsappUrl}}" target="_blank" rel="noopener">Message us on WhatsApp</a> and we'll help.</p>
+      </header>
+      <div class="faqs" data-accordion data-reveal>{{{html.faqs}}}</div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="section final">
+    <div class="container">
+      <div class="final__panel" data-reveal>
+        <div class="final__mark"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#pfx-mark"/></svg></div>
+        <h2 class="h2">Your trading journey starts with <span class="gold-text">one decision</span></h2>
+        <p class="lead">Join {{course.name}} today and learn a complete, rules-based process at your own pace.</p>
+        <div class="final__actions">
+          <a class="btn btn--gold btn--lg" href="#pricing" data-enroll data-magnetic>Enroll Now · {{course.priceLabel}}</a>
+          <a class="btn btn--glass btn--lg" href="{{contact.whatsappEnrollUrl}}" target="_blank" rel="noopener">{{{icon.whatsapp}}}Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="sticky-cta" data-sticky-cta>
+  <div class="sticky-cta__price"><b>{{course.priceLabel}}</b>{{{html.mrpSmall}}}<small>Lifetime access</small></div>
+  <a class="btn btn--gold" href="#pricing" data-enroll>Enroll Now</a>
+</div>
+
+<div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Course preview video" data-video-modal hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel video-panel">
+    <button class="modal__close" type="button" aria-label="Close video" data-close>{{{icon.close}}}</button>
+    <div class="video-frame" data-video-frame></div>
+  </div>
+</div>
+
+{{> checkout}}
+{{> footer}}
+<script src="/js/hero.js?v={{v}}" defer></script>
+<script src="/js/sessions.js?v={{v}}" defer></script>
+</body>
+</html>

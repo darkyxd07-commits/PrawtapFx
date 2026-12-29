@@ -1,0 +1,46 @@
+{{> head}}
+<body class="{{page.bodyClass}} page-legal" data-payment-mode="{{payment.mode}}">
+{{> sprite}}
+{{> header}}
+<main id="main" class="legal">
+  <section class="legal__hero">
+    <div class="container">
+      <p class="eyebrow">Policies</p>
+      <h1 class="h2">Risk Disclaimer</h1>
+      <p class="legal__updated">Last updated: {{legal.lastUpdated}}</p>
+    </div>
+  </section>
+  <div class="container legal__body">
+    {{> legal-nav}}
+    <article class="prose">
+      <p class="callout"><b>Trading foreign exchange (forex), commodities and derivatives carries a high level of risk and may not be suitable for every investor. You can lose some or all of the money you trade with.</b></p>
+
+      <h2>1. Education only</h2>
+      <p>All content provided by {{brand.legalName}}, including <b>{{course.name}}</b>, our website, community, social media and live sessions, is for educational and informational purposes only. It is not investment, financial, legal or tax advice.</p>
+
+      <h2>2. Not a SEBI-registered adviser</h2>
+      <p>{{brand.name}} and {{mentor.name}} are not registered with the Securities and Exchange Board of India (SEBI) as an investment adviser or research analyst. We do not provide buy/sell recommendations, tips, signals, portfolio management or trade execution services. Consult a SEBI-registered investment adviser before making investment decisions.</p>
+
+      <h2>3. No guaranteed returns</h2>
+      <p>We do not promise or guarantee any profit, income or result. Chart examples, case studies and trade breakdowns are for illustration only. Past performance, whether actual or hypothetical, is not indicative of future results.</p>
+
+      <h2>4. Testimonials</h2>
+      <p>Testimonials describe the personal experiences of individual students. They are not typical, and your results will depend on your own effort, discipline, capital and market conditions.</p>
+
+      <h2>5. Important notice for Indian residents</h2>
+      <p>Under the Foreign Exchange Management Act (FEMA), Indian residents may undertake permitted forex transactions only through RBI-authorised electronic trading platforms or on recognised Indian stock exchanges (NSE, BSE and MSE), through SEBI-registered brokers. Trading forex on unauthorised platforms, including many offshore apps and websites, is not permitted and may attract penalties. The Reserve Bank of India publishes an <a href="https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=55201" target="_blank" rel="noopener">Alert List of unauthorised forex trading platforms</a>. We do not promote or partner with any unauthorised entity.</p>
+
+      <h2>6. Your responsibility</h2>
+      <p>You alone are responsible for your trading decisions, for the money you choose to risk and for complying with the laws that apply to you. Only trade with money you can afford to lose, and practise on a demo account before trading live.</p>
+
+      <h2>7. Market data</h2>
+      <p>Market prices shown on this website (for example, the TradingView ticker) are provided by third parties for general information. They may be delayed and should not be used for trading decisions.</p>
+
+      <h2>8. Contact</h2>
+      <p>Questions about this disclaimer? Email <a href="{{contact.emailHref}}">{{contact.email}}</a>.</p>
+    </article>
+  </div>
+</main>
+{{> footer}}
+</body>
+</html>

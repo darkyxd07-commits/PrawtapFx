@@ -1,0 +1,81 @@
+{{> head}}
+<body class="{{page.bodyClass}} page-legal" data-payment-mode="{{payment.mode}}">
+{{> sprite}}
+{{> header}}
+<main id="main" class="legal">
+  <section class="legal__hero">
+    <div class="container">
+      <p class="eyebrow">Policies</p>
+      <h1 class="h2">Terms &amp; Conditions</h1>
+      <p class="legal__updated">Last updated: {{legal.lastUpdated}}</p>
+    </div>
+  </section>
+  <div class="container legal__body">
+    {{> legal-nav}}
+    <article class="prose">
+      <p>These Terms &amp; Conditions ("Terms") govern your use of this website and your purchase of, and access to, <b>{{course.name}}</b> (the "Course"), offered by <b>{{brand.legalName}}</b> ("we", "us", "our"). By using this website or purchasing the Course, you agree to these Terms. If you do not agree, please do not use the website.</p>
+
+      <h2>1. Eligibility</h2>
+      <p>You must be at least 18 years old and capable of entering into a binding contract under Indian law to purchase the Course. You agree to provide accurate and complete information during checkout.</p>
+
+      <h2>2. The Course</h2>
+      <p>The Course is an online educational program made up of pre-recorded video lessons, downloadable resources, live or recorded market breakdowns and access to a student community. We may update, add, reorder or replace lessons to keep the content accurate and current.</p>
+
+      <h2>3. Pricing and payment</h2>
+      <ul>
+        <li>All prices are listed in Indian Rupees (INR) and are inclusive of applicable taxes unless stated otherwise.</li>
+        <li>Payments are processed securely by Razorpay. We do not receive or store your card details, UPI PIN or net-banking credentials.</li>
+        <li>Your enrollment is confirmed only after the payment is successfully verified.</li>
+        <li>We may change the price of the Course at any time. Price changes do not affect enrollments that are already paid.</li>
+      </ul>
+
+      <h2>4. Access and licence</h2>
+      <p>On successful payment, we grant you a personal, non-exclusive, non-transferable and revocable licence to access the Course for your own learning. "Lifetime access" means access for as long as the Course is offered by us. Your access is for one person only.</p>
+
+      <h2>5. Prohibited use</h2>
+      <p>You must not:</p>
+      <ul>
+        <li>share your login or access link with anyone else;</li>
+        <li>record, download, copy, resell, publish or redistribute any part of the Course, except resources we explicitly make downloadable for your personal use;</li>
+        <li>use the Course or the community to promote unauthorised trading platforms, schemes or paid signals.</li>
+      </ul>
+      <p>If you breach this section, we may suspend or end your access without a refund and take appropriate legal action.</p>
+
+      <h2>6. Education only, not investment advice</h2>
+      <p>The Course is provided strictly for educational purposes. Nothing in the Course, the community or our communications is a recommendation to buy or sell any financial instrument, a trading signal or personalised investment advice. {{brand.name}} is not registered with SEBI as an investment adviser or research analyst. You are solely responsible for your trading decisions and for complying with all applicable laws, including RBI and FEMA rules on foreign exchange. Please read our <a href="/disclaimer">Risk Disclaimer</a>.</p>
+
+      <h2>7. No guarantee of results</h2>
+      <p>Trading involves substantial risk. We do not guarantee any income, profit or specific result. Chart examples are for illustration, and student testimonials describe individual experiences that are not typical or guaranteed.</p>
+
+      <h2>8. Refunds and cancellation</h2>
+      <p>Refunds and cancellations are governed by our <a href="/refund-policy">Cancellation &amp; Refund Policy</a>.</p>
+
+      <h2>9. Intellectual property</h2>
+      <p>All Course content, including videos, text, graphics, logos, templates and the {{brand.name}} brand, is owned by or licensed to {{brand.legalName}} and is protected by copyright and trademark laws.</p>
+
+      <h2>10. Community conduct</h2>
+      <p>Be respectful in the student community. We may remove content or members that are abusive, spam, share copyrighted material, or promote unauthorised entities, without a refund.</p>
+
+      <h2>11. Third-party services</h2>
+      <p>The website uses third-party services such as Razorpay (payments), TradingView (market widgets), Google Fonts and video hosting providers. Their own terms and privacy policies apply to your use of those services.</p>
+
+      <h2>12. Limitation of liability</h2>
+      <p>To the maximum extent permitted by law, we are not liable for any trading losses or for indirect, incidental or consequential damages arising from your use of the website or the Course. Our total liability for any claim is limited to the amount you paid for the Course.</p>
+
+      <h2>13. Indemnity</h2>
+      <p>You agree to indemnify {{brand.legalName}} against any claims or losses arising from your breach of these Terms or your misuse of the Course.</p>
+
+      <h2>14. Changes to these Terms</h2>
+      <p>We may update these Terms from time to time. The latest version will always be available on this page with the date it was last updated.</p>
+
+      <h2>15. Governing law and jurisdiction</h2>
+      <p>These Terms are governed by the laws of India. Courts at {{contact.city}}, India, have exclusive jurisdiction over any dispute arising from them.</p>
+
+      <h2>16. Contact</h2>
+      <p>{{brand.legalName}}<br>{{contact.address}}<br>Email: <a href="{{contact.emailHref}}">{{contact.email}}</a> · Phone: <a href="{{contact.phoneHref}}">{{contact.phone}}</a></p>
+    </article>
+  </div>
+</main>
+{{> footer}}
+</body>
+</html>

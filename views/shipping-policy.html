@@ -1,0 +1,41 @@
+{{> head}}
+<body class="{{page.bodyClass}} page-legal" data-payment-mode="{{payment.mode}}">
+{{> sprite}}
+{{> header}}
+<main id="main" class="legal">
+  <section class="legal__hero">
+    <div class="container">
+      <p class="eyebrow">Policies</p>
+      <h1 class="h2">Shipping &amp; Delivery Policy</h1>
+      <p class="legal__updated">Last updated: {{legal.lastUpdated}}</p>
+    </div>
+  </section>
+  <div class="container legal__body">
+    {{> legal-nav}}
+    <article class="prose">
+      <h2>1. Digital product, no physical shipping</h2>
+      <p><b>{{course.name}}</b> is an online course. Nothing is shipped physically and there are no shipping charges.</p>
+
+      <h2>2. How you receive the course</h2>
+      <p>{{course.deliveryNote}}</p>
+
+      <h2>3. Delivery timeline</h2>
+      <ul>
+        <li><b>Instant:</b> once your payment is confirmed, the confirmation page shows your access details.</li>
+        <li><b>Within 24 hours:</b> we also send your access details to the email address and WhatsApp number you entered at checkout.</li>
+      </ul>
+
+      <h2>4. Didn't receive access?</h2>
+      <p>Check your spam or promotions folder first. If you still can't find it, contact us with your Order ID at <a href="{{contact.emailHref}}">{{contact.email}}</a> or on <a href="{{contact.whatsappUrl}}" target="_blank" rel="noopener">WhatsApp</a>, and we will resolve it within one working day.</p>
+
+      <h2>5. Availability</h2>
+      <p>The Course can be accessed from anywhere with an internet connection on mobile, tablet or computer. Prices are charged in Indian Rupees (INR).</p>
+
+      <h2>6. Contact</h2>
+      <p>{{brand.legalName}}<br>{{contact.address}}<br>Email: <a href="{{contact.emailHref}}">{{contact.email}}</a> · Phone: <a href="{{contact.phoneHref}}">{{contact.phone}}</a></p>
+    </article>
+  </div>
+</main>
+{{> footer}}
+</body>
+</html>

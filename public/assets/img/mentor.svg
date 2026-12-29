@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" width="900" height="1100">
+  <title>Mentor photo placeholder: replace with your own photo</title>
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".38" r=".75">
+      <stop offset="0" stop-color="#2a2110"/>
+      <stop offset=".55" stop-color="#0e0f15"/>
+      <stop offset="1" stop-color="#07080c"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1d26"/>
+      <stop offset="1" stop-color="#0b0c11"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1c4"/>
+      <stop offset=".45" stop-color="#f2c464"/>
+      <stop offset="1" stop-color="#c98b22" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".6" stop-color="#07080c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#07080c"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#bg)"/>
+  <g stroke="#f2c464" stroke-opacity=".08">
+    <path d="M0 260H900M0 420H900M0 580H900M0 740H900"/>
+  </g>
+  <g opacity=".22">
+    <path d="M90 700V560M150 640V470M210 600V500M690 520V380M750 470V330M810 430V280" stroke="#19e3a1" stroke-width="3"/>
+    <rect x="80" y="590" width="20" height="80" rx="3" fill="#19e3a1"/>
+    <rect x="140" y="500" width="20" height="110" rx="3" fill="#19e3a1"/>
+    <rect x="200" y="520" width="20" height="60" rx="3" fill="#ff5c7a"/>
+    <rect x="680" y="410" width="20" height="80" rx="3" fill="#19e3a1"/>
+    <rect x="740" y="350" width="20" height="90" rx="3" fill="#19e3a1"/>
+    <rect x="800" y="300" width="20" height="100" rx="3" fill="#19e3a1"/>
+    <path d="M60 760 C 250 700, 380 560, 520 520 S 760 330, 860 260" fill="none" stroke="#f2c464" stroke-width="3" stroke-dasharray="10 12"/>
+  </g>
+  <ellipse cx="450" cy="470" rx="300" ry="300" fill="#f2c464" opacity=".07"/>
+  <path d="M120 1100 C 140 860, 280 760, 450 760 C 620 760, 760 860, 780 1100 Z" fill="url(#body)" stroke="url(#rim)" stroke-width="4"/>
+  <path d="M385 700 C 390 745, 400 765, 450 770 C 500 765, 510 745, 515 700 Z" fill="#14151c"/>
+  <circle cx="450" cy="520" r="168" fill="url(#body)" stroke="url(#rim)" stroke-width="4"/>
+  <rect width="900" height="1100" fill="url(#fade)"/>
+</svg>

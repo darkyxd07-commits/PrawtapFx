@@ -1,0 +1,47 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="logo logo--lg" href="/" aria-label="{{brand.name}} home">
+          <svg class="logo__mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#pfx-mark"/></svg>
+          <svg class="logo__word" viewBox="0 0 386 40" aria-hidden="true"><use href="#pfx-word"/></svg>
+        </a>
+        <p>Structured forex education by {{mentor.name}}. Learn price action, Smart Money Concepts and risk management with a clear, rules-based process.</p>
+        <div class="socials">{{{html.social}}}</div>
+      </div>
+      <div class="footer__col">
+        <h4>Program</h4>
+        <a href="/#curriculum">Curriculum</a>
+        <a href="/#mentor">Your mentor</a>
+        <a href="/#reviews">Student stories</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">FAQ</a>
+      </div>
+      <div class="footer__col">
+        <h4>Policies</h4>
+        <a href="/terms">Terms &amp; Conditions</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/refund-policy">Cancellation &amp; Refunds</a>
+        <a href="/shipping-policy">Shipping &amp; Delivery</a>
+        <a href="/disclaimer">Risk Disclaimer</a>
+      </div>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <a href="{{contact.emailHref}}">{{{icon.mail}}} {{contact.email}}</a>
+        <a href="{{contact.phoneHref}}">{{{icon.phone}}} {{contact.phone}}</a>
+        <a href="{{contact.whatsappUrl}}" target="_blank" rel="noopener">{{{icon.whatsapp}}} WhatsApp us</a>
+        <span class="footer__muted">{{{icon.clock}}} {{contact.hours}}</span>
+        <a href="/contact">All contact options →</a>
+      </div>
+    </div>
+    <div class="footer__risk">
+      <p><b>Risk disclaimer:</b> Trading in forex and derivatives involves a substantial risk of loss and is not suitable for every investor. {{brand.name}} provides education only. We do not provide investment advice, tips, signals or portfolio management, and we are not registered with SEBI as an investment adviser or research analyst. Chart examples and past performance do not guarantee future results. Indian residents may trade forex only in permitted instruments on recognised Indian exchanges through SEBI-registered brokers, as per RBI/FEMA rules. <a href="/disclaimer">Read the full disclaimer</a>.</p>
+    </div>
+    <div class="footer__bottom">
+      <span>© {{year}} {{brand.legalName}}. All rights reserved.</span>
+      <span class="footer__secure">{{{icon.lock}}} Payments secured by Razorpay</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="{{contact.whatsappUrl}}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{{{icon.whatsapp}}}<span>Chat with us</span></a>
+<script src="/js/main.js?v={{v}}" defer></script>

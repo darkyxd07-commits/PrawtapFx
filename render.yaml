@@ -1,0 +1,29 @@
+# Render Blueprint: deploys the site as a Node.js web service.
+services:
+  - type: web
+    name: prawtap-fx
+    runtime: node
+    plan: free
+    buildCommand: echo "No build step needed"
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      # Fill these in the Render dashboard (they are never stored in GitHub):
+      - key: SITE_URL
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: COURSE_ACCESS_URL
+        sync: false
+      - key: COMMUNITY_URL
+        sync: false

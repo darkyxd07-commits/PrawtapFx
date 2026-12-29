@@ -1,0 +1,63 @@
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="pfx-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF4CF"/>
+      <stop offset=".28" stop-color="#F5CB6C"/>
+      <stop offset=".6" stop-color="#C98B22"/>
+      <stop offset=".82" stop-color="#E9B954"/>
+      <stop offset="1" stop-color="#FFEBB0"/>
+    </linearGradient>
+    <linearGradient id="pfx-gold-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF1C2"/>
+      <stop offset=".5" stop-color="#EDBB52"/>
+      <stop offset="1" stop-color="#B57416"/>
+    </linearGradient>
+    <linearGradient id="pfx-em" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0FBF86"/>
+      <stop offset="1" stop-color="#7DFFD2"/>
+    </linearGradient>
+    <radialGradient id="pfx-inner" cx=".5" cy=".32" r=".75">
+      <stop offset="0" stop-color="#1d1808"/>
+      <stop offset=".6" stop-color="#0b0b0d"/>
+      <stop offset="1" stop-color="#060709"/>
+    </radialGradient>
+    <mask id="pfx-gap" maskUnits="userSpaceOnUse" x="-10" y="-10" width="140" height="140">
+      <rect x="-10" y="-10" width="140" height="140" fill="#fff"/>
+      <path d="M58 93 L69 82 L77 88 L101 62" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M113 48 L108.6 69.4 L91.6 52.4 Z" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
+    </mask>
+    <clipPath id="pfx-cap"><rect x="-10" y="0" width="420" height="40"/></clipPath>
+  </defs>
+
+  <!-- Brand mark: hexagon, candlestick "P" and breakout arrow -->
+  <symbol id="pfx-mark" viewBox="0 0 120 120">
+    <path d="M60 5 L107.6 32.5 V87.5 L60 115 L12.4 87.5 V32.5 Z" fill="url(#pfx-inner)"/>
+    <g mask="url(#pfx-gap)">
+      <path d="M60 5 L107.6 32.5 V87.5 L60 115 L12.4 87.5 V32.5 Z" fill="none" stroke="url(#pfx-gold)" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M60 12.5 L101.1 36.25 V83.75 L60 107.5 L18.9 83.75 V36.25 Z" fill="none" stroke="url(#pfx-gold)" stroke-opacity=".32" stroke-width="1"/>
+    </g>
+    <rect x="36.5" y="35" width="14.5" height="51" rx="2.5" fill="url(#pfx-gold-v)"/>
+    <rect x="42.45" y="23" width="2.6" height="14" rx="1.3" fill="url(#pfx-gold-v)"/>
+    <rect x="42.45" y="84" width="2.6" height="14" rx="1.3" fill="url(#pfx-gold-v)"/>
+    <path d="M51 40 H63 a13.5 13.5 0 0 1 0 27 H51" fill="none" stroke="url(#pfx-gold)" stroke-width="10"/>
+    <path d="M58 93 L69 82 L77 88 L101 62" fill="none" stroke="url(#pfx-em)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M113 48 L108.6 69.4 L91.6 52.4 Z" fill="url(#pfx-em)" stroke="url(#pfx-em)" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- Wordmark: custom geometric lettering "PRAWTAP" + "FX" -->
+  <symbol id="pfx-word" viewBox="0 0 386 40">
+    <g clip-path="url(#pfx-cap)" fill="none" stroke="url(#pfx-gold)" stroke-width="5.5" stroke-miterlimit="10">
+      <path d="M2.75 44 V2.75 H19 A10.6 10.6 0 0 1 19 23.95 H2.75"/>
+      <path transform="translate(42 0)" d="M2.75 44 V2.75 H19 A10.6 10.6 0 0 1 19 23.95 H2.75 M15.5 23.95 L34 46"/>
+      <path transform="translate(85 0)" d="M-1 46 L14 -1 H20 L35 46 M7.2 28 H26.8" stroke-linejoin="bevel"/>
+      <path transform="translate(129 0)" d="M0 -4 L10.5 44 L22 6 L33.5 44 L44 -4" stroke-linejoin="bevel"/>
+      <path transform="translate(182 0)" d="M0 2.75 H33 M16.5 2.75 V44"/>
+      <path transform="translate(224 0)" d="M-1 46 L14 -1 H20 L35 46 M7.2 28 H26.8" stroke-linejoin="bevel"/>
+      <path transform="translate(268 0)" d="M2.75 44 V2.75 H19 A10.6 10.6 0 0 1 19 23.95 H2.75"/>
+    </g>
+    <g clip-path="url(#pfx-cap)" fill="none" stroke="currentColor" stroke-width="3.5" stroke-miterlimit="10" class="pfx-fx">
+      <path transform="translate(322 0)" d="M1.75 44 V1.75 H24 M1.75 21.5 H20"/>
+      <path transform="translate(352 0)" d="M-2 -4 L32 44 M32 -4 L-2 44" stroke-linejoin="bevel"/>
+    </g>
+  </symbol>
+</svg>

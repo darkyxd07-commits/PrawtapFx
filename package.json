@@ -1,0 +1,16 @@
+{
+  "name": "prawtap-fx",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prawtap FX: course website for Master Forex with Prawtap, with Razorpay checkout.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "license": "UNLICENSED"
+}

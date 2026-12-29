@@ -1,0 +1,34 @@
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span data-progress></span></div>
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a class="logo" href="/" aria-label="{{brand.name}} home">
+      <svg class="logo__mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#pfx-mark"/></svg>
+      <svg class="logo__word" viewBox="0 0 386 40" aria-hidden="true"><use href="#pfx-word"/></svg>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#program">Program</a>
+      <a href="/#curriculum">Curriculum</a>
+      <a href="/#mentor">Mentor</a>
+      <a href="/#reviews">Reviews</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="header__cta">
+      <a class="btn btn--gold btn--sm" href="/#pricing" data-enroll>Enroll Now</a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+  <nav aria-label="Mobile">
+    <a href="/#program">Program</a>
+    <a href="/#curriculum">Curriculum</a>
+    <a href="/#mentor">Mentor</a>
+    <a href="/#reviews">Reviews</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <a class="btn btn--gold btn--lg btn--block" href="/#pricing" data-enroll>Enroll Now · {{course.priceLabel}}</a>
+</div>
